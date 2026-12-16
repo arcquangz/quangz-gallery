@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi" class="theme-dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Archive OS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0712'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23a87dff' font-family='Nunito,Georgia,serif'%3E%E5%A4%8F%3C/text%3E%3C/svg%3E" />
+<!-- INLINE_CSS -->
+</head>
+<body>
+
+<div id="wallpaper" aria-hidden="true"></div>
+
+<!-- ============ menu bar ============ -->
+<header class="menubar" id="menubar">
+  <div class="menubar__left">
+    <button type="button" class="mb mb--brand" data-menu="app" aria-label="Menu ứng dụng">
+      <span class="mb__glyph" id="mbGlyph" data-brand-mark>夏</span>
+    </button>
+    <button type="button" class="mb mb--strong" data-menu="file">Tệp</button>
+    <button type="button" class="mb" data-menu="view">Hiển thị</button>
+    <button type="button" class="mb" data-menu="help">Trợ giúp</button>
+  </div>
+  <div class="menubar__right">
+    <button type="button" class="mb mb--icon" id="themeBtn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+      </svg>
+    </button>
+    <span class="mb mb--clock" id="clock"></span>
+  </div>
+
+  <div class="menu" data-for="app" hidden>
+    <button type="button" class="menu__item" data-cmd="about">Về Archive OS</button>
+    <div class="menu__sep"></div>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="anime">AnimeVietSub<span class="menu__key">⌘1</span></button>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="bio">Bio<span class="menu__key">⌘2</span></button>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="settings">Settings<span class="menu__key">⌘3</span></button>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="note">Note<span class="menu__key">⌘4</span></button>
+    <div class="menu__sep"></div>
+    <button type="button" class="menu__item" data-cmd="close">Đóng cửa sổ<span class="menu__key">⌘W</span></button>
+  </div>
+  <div class="menu" data-for="file" hidden>
+    <button type="button" class="menu__item" data-cmd="new">Thêm anime mới<span class="menu__key">⌘N</span></button>
+    <div class="menu__sep"></div>
+    <button type="button" class="menu__item" data-cmd="theme">Đổi sáng / tối</button>
+    <div class="menu__sep"></div>
+    <button type="button" class="menu__item" data-cmd="close">Đóng cửa sổ<span class="menu__key">⌘W</span></button>
+  </div>
+  <div class="menu" data-for="view" hidden>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="anime">Thư viện AnimeVietSub<span class="menu__key">⌘1</span></button>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="bio">Hồ sơ Bio<span class="menu__key">⌘2</span></button>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="settings">Cài đặt<span class="menu__key">⌘3</span></button>
+    <button type="button" class="menu__item" data-cmd="open-app" data-arg="note">Ghi chú<span class="menu__key">⌘4</span></button>
+    <div class="menu__sep"></div>
+    <button type="button" class="menu__item" data-cmd="theme">Sáng / tối</button>
+    <button type="button" class="menu__item" data-cmd="shell">Giao diện Classic</button>
+  </div>
+  <div class="menu" data-for="help" hidden>
+    <button type="button" class="menu__item" data-cmd="shortcuts">Phím tắt<span class="menu__key">?</span></button>
+    <button type="button" class="menu__item" data-cmd="about">Về Archive OS</button>
+  </div>
+</header>
+
+<!-- ============ window ============ -->
+<main class="window" id="win" role="application" aria-label="Archive OS">
+  <header class="titlebar" id="titlebar">
+    <div class="traffic">
+      <button type="button" class="tl tl--close" data-win="close" aria-label="Đóng">
+        <svg viewBox="0 0 12 12" width="7" height="7"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button type="button" class="tl tl--min" data-win="min" aria-label="Thu nhỏ">
+        <svg viewBox="0 0 12 12" width="7" height="7"><path d="M2.6 6h6.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button type="button" class="tl tl--max" data-win="max" aria-label="Phóng to">
+        <svg viewBox="0 0 12 12" width="7" height="7"><path d="M3 7.6V3h4.6M9 4.4V9H4.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+    </div>
+
+    <div class="titlebar__title" id="winTitle">AnimeVietSub</div>
+
+    <div class="titlebar__tools" id="tbTools"></div>
+  </header>
+
+  <div class="window__body">
+    <div class="app-host" id="appHost">
+      <section class="app-pane app-pane--anime" id="pane-anime"></section>
+      <section class="app-pane app-pane--scroll" id="pane-bio" hidden></section>
+      <section class="app-pane app-pane--scroll" id="pane-settings" hidden></section>
+      <section class="app-pane app-pane--note" id="pane-note" hidden></section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ dock ============ -->
+<nav class="dock" id="dock" aria-label="Dock">
+  <button type="button" class="dock__item" data-app="anime" title="AnimeVietSub" aria-label="AnimeVietSub">
+    <span class="dock__tile dock__tile--brand" data-brand-mark>夏</span>
+  </button>
+  <button type="button" class="dock__item" data-app="bio" title="Bio" aria-label="Bio">
+    <span class="dock__tile dock__tile--bio">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 11c4.4 0 8 2.2 8 5v1.2c0 .4-.3.8-.8.8H4.8a.8.8 0 0 1-.8-.8V19c0-2.8 3.6-5 8-5Z"/></svg>
+    </span>
+  </button>
+  <button type="button" class="dock__item" data-app="settings" title="Settings" aria-label="Settings">
+    <span class="dock__tile dock__tile--settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm9.2 4.6-1.9 1.1a7.3 7.3 0 0 1-.8 1.9l.5 2.1-1.7 1.7-2.1-.5a7.3 7.3 0 0 1-1.9.8L12 21l-1.2-1.9a7.3 7.3 0 0 1-1.9-.8l-2.1.5-1.7-1.7.5-2.1a7.3 7.3 0 0 1-.8-1.9L3 13l1.9-1.2a7.3 7.3 0 0 1 .8-1.9l-.5-2.1 1.7-1.7 2.1.5a7.3 7.3 0 0 1 1.9-.8L12 2l1.2 1.9a7.3 7.3 0 0 1 1.9.8l2.1-.5 1.7 1.7-.5 2.1a7.3 7.3 0 0 1 .8 1.9L21 12l-1.8 1Z"/></svg>
+    </span>
+  </button>
+  <button type="button" class="dock__item" data-app="note" title="Note" aria-label="Note">
+    <span class="dock__tile dock__tile--note">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 2.5h12a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Zm1.4 4.6v2h9.2v-2H7.4Zm0 4.2v2h9.2v-2H7.4Zm0 4.2v2h6v-2h-6Z"/></svg>
+    </span>
+  </button>
+</nav>
+
+<div id="classicRoot"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="portal" id="portal"></div>
+
+<!-- INLINE_JS -->
+</body>
+</html>
